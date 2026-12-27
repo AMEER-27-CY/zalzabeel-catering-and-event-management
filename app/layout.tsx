@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -56,7 +58,7 @@ export default function RootLayout({
       </head>
       <body>
         <MotionProvider>
-          <div className="border-b border-[var(--line)] bg-[var(--surface-deep)] px-4 py-2 text-center text-[10px] tracking-[0.18em] text-[var(--ink-soft)]/80 uppercase">
+          <div className="border-b border-[var(--line)] bg-[var(--surface-deep)] px-3 py-1.5 text-center text-[9px] tracking-[0.14em] text-[var(--ink-soft)]/80 uppercase sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.18em]">
             <span>{siteConfig.subTagline}</span>
             <span className="mx-2 text-[var(--warm)]">·</span>
             <span className="text-[var(--muted)]">{siteConfig.city}</span>
@@ -66,6 +68,8 @@ export default function RootLayout({
           <SiteFooter />
           <FloatingWhatsApp />
         </MotionProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

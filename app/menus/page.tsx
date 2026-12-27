@@ -16,16 +16,16 @@ export const metadata: Metadata = {
 export default function MenusPage() {
   return (
     <>
-      <section className="wrap py-16 lg:py-24">
+      <section className="wrap py-12 sm:py-16 lg:py-24">
         <Reveal>
           <span className="eyebrow">
             <span className="eyebrow-line" />
             Catering Menus
           </span>
-          <h1 className="mt-5 max-w-4xl text-4xl leading-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 max-w-4xl text-3xl leading-tight sm:mt-5 sm:text-6xl lg:text-7xl">
             Curated for your table. <em>Rooted in flavour.</em>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:mt-6 sm:text-base">
             Every menu below serves as a flexible starting point. We tailor spice levels, regional
             specialties, Jain/Sattvic preferences, and live counters around your celebration.
           </p>
@@ -38,7 +38,7 @@ export default function MenusPage() {
             src={siteImages.banners.menusHero.src}
             alt={siteImages.banners.menusHero.alt}
             label={siteImages.banners.menusHero.label}
-            className="h-[300px] w-full sm:h-[440px]"
+            className="aspect-[4/3] w-full sm:aspect-auto sm:h-[440px]"
             priority
           />
           <div className="border-t border-[var(--line)] bg-[var(--surface-card)] p-6 sm:absolute sm:bottom-0 sm:right-0 sm:max-w-md sm:border-l">
@@ -87,7 +87,7 @@ export default function MenusPage() {
                   src={item.image.src}
                   alt={item.image.alt}
                   label={item.image.label}
-                  className="h-52 w-full"
+                  className="aspect-[4/3] w-full sm:aspect-[16/10]"
                 />
                 <div className="flex flex-1 flex-col p-6">
                   <span className="text-[10px] font-semibold tracking-[0.16em] text-[var(--warm)] uppercase">

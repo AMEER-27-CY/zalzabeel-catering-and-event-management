@@ -83,12 +83,12 @@ export default function AboutPage() {
         }
       />
 
-      <section className="wrap grid items-center gap-12 pt-12 pb-20 lg:grid-cols-2 lg:gap-16 lg:pt-16 lg:pb-28">
+      <section className="wrap grid items-center gap-10 pt-8 pb-14 sm:pt-12 sm:pb-20 lg:grid-cols-2 lg:gap-16 lg:pt-16 lg:pb-28">
         <Photo
           src={siteImages.banners.aboutHero.src}
           alt={siteImages.banners.aboutHero.alt}
           label={siteImages.banners.aboutHero.label}
-          className="h-[360px] w-full rounded sm:h-[480px]"
+          className="aspect-[4/3] w-full rounded sm:aspect-auto sm:h-[440px]"
           priority
         />
 

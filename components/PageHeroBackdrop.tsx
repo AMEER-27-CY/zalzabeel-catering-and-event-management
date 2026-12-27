@@ -15,7 +15,7 @@ export default function PageHeroBackdrop({
   description,
 }: PageHeroBackdropProps) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-[var(--line)] bg-[var(--surface-deep)] py-16 lg:py-24">
+    <section className="relative isolate overflow-hidden border-b border-[var(--line)] bg-[var(--surface-deep)] py-12 sm:py-16 lg:py-24">
       <div className="absolute inset-0 -z-20">
         <Photo
           src={siteImages.hero.src}
@@ -42,10 +42,10 @@ export default function PageHeroBackdrop({
             <span className="eyebrow-line" />
             {eyebrow}
           </span>
-          <h1 className="mt-5 max-w-4xl text-4xl leading-tight text-[#F7F1E8] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 max-w-4xl text-3xl leading-tight text-[#F7F1E8] sm:mt-5 sm:text-6xl lg:text-7xl">
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#E9DFD4]/85">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#E9DFD4]/85 sm:mt-6 sm:text-base">
             {description}
           </p>
         </Reveal>

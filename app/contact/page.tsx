@@ -19,14 +19,14 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="wrap py-16 lg:py-24">
-        <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <section className="wrap py-12 sm:py-16 lg:py-24">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
             <span className="eyebrow">
               <span className="eyebrow-line" />
               Contact &amp; Enquiries
             </span>
-            <h1 className="mt-5 text-4xl leading-tight sm:text-6xl">
+            <h1 className="mt-4 text-3xl leading-tight sm:mt-5 sm:text-6xl">
               Tell us what you are <em>celebrating.</em>
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -172,7 +172,7 @@ export default function ContactPage() {
                 title={`${siteConfig.businessName} location map`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[360px] w-full border-0"
+                className="h-[280px] w-full border-0 sm:h-[360px]"
               />
             </div>
           ) : (

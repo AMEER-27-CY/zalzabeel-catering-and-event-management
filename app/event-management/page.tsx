@@ -83,12 +83,12 @@ export default function EventManagementPage() {
         description="Great celebrations feel effortless to your guests because every stage cue, floral installation, and dining transition has been thoughtfully planned well before the doors open."
       />
 
-      <section className="wrap pt-12 pb-16 lg:pt-16">
+      <section className="wrap pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16">
         <Photo
           src={siteImages.banners.eventManagementHero.src}
           alt={siteImages.banners.eventManagementHero.alt}
           label={siteImages.banners.eventManagementHero.label}
-          className="h-[320px] w-full rounded sm:h-[460px]"
+          className="aspect-[4/3] w-full rounded sm:aspect-auto sm:h-[460px]"
           priority
         />
       </section>

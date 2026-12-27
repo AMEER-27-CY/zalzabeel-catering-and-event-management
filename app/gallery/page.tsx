@@ -13,16 +13,16 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <section className="wrap py-16 lg:py-24">
+      <section className="wrap py-12 sm:py-16 lg:py-24">
         <Reveal>
           <span className="eyebrow">
             <span className="eyebrow-line" />
             Portfolio &amp; Inspiration
           </span>
-          <h1 className="mt-5 max-w-4xl text-4xl leading-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 max-w-4xl text-3xl leading-tight sm:mt-5 sm:text-6xl lg:text-7xl">
             Moments, tables &amp; <em>celebrations</em> in frame.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:mt-6 sm:text-base">
             Filter by event category and open any image in full-screen lightbox view to explore our
             weddings, culinary spreads, and event setups.
           </p>
@@ -59,7 +59,7 @@ export default function GalleryPage() {
               playsInline
               preload="metadata"
               aria-label="Zalzabeel Catering & Event Management highlight reel"
-              className="max-h-[480px] w-full bg-black object-contain"
+              className="max-h-[70svh] w-full bg-black object-contain sm:max-h-[480px]"
             >
               <source src="/videos/portfolio.mp4" type="video/mp4" />
               Your browser does not support HTML5 video playback.

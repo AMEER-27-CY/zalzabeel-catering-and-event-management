@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="wrap py-16 lg:py-24">
+      <section className="wrap py-12 sm:py-16 lg:py-24">
         <Reveal>
           <span className="eyebrow">
             <span className="eyebrow-line" />
             Our Services
           </span>
-          <h1 className="mt-5 max-w-4xl text-4xl leading-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 max-w-4xl text-3xl leading-tight sm:mt-5 sm:text-6xl lg:text-7xl">
             Every celebration deserves <em>thoughtful hands</em> behind it.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:mt-6 sm:text-base">
             Whether you need traditional Indian wedding catering, end-to-end event coordination, or
             outdoor dining logistics, we shape each service around your guests.
           </p>
@@ -38,7 +38,7 @@ export default function ServicesPage() {
             <article
               key={service.id}
               id={service.id}
-              className="grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20"
+              className="grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-20"
             >
               <div className={isReversed ? 'lg:order-2' : ''}>
                 <span className="eyebrow">
@@ -77,7 +77,7 @@ export default function ServicesPage() {
                   src={service.image.src}
                   alt={service.image.alt}
                   label={service.image.label}
-                  className="h-[320px] w-full rounded sm:h-[400px]"
+                  className="aspect-[4/3] w-full rounded lg:aspect-auto lg:h-[400px]"
                 />
               </div>
             </article>

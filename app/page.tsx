@@ -44,14 +44,14 @@ export default function HomePage() {
       </section>
 
       {/* Section C: 6 Image-Led Services */}
-      <section id="services" className="wrap py-20 lg:py-28">
-        <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <section id="services" className="wrap py-14 sm:py-20 lg:py-28">
+        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:mb-12 lg:flex-row lg:items-end">
           <div>
             <span className="eyebrow">
               <span className="eyebrow-line" />
               01 / What We Do
             </span>
-            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+            <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
               Crafted for every <em>occasion</em> worth gathering for.
             </h2>
           </div>
@@ -66,7 +66,7 @@ export default function HomePage() {
                     src={service.image.src}
                     alt={service.image.alt}
                     label={service.image.label}
-                    className="h-60 w-full"
+                    className="aspect-[16/10] w-full sm:aspect-[5/3]"
                   />
                 </Link>
                 <div className="flex flex-1 flex-col p-6">
@@ -103,20 +103,20 @@ export default function HomePage() {
       </section>
 
       {/* Editorial Story Interlude */}
-      <section className="border-y border-[var(--line)] bg-[var(--surface-card)] py-20 lg:py-28">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <ImageReveal className="relative pb-10 pr-8 sm:pr-14">
+      <section className="border-y border-[var(--line)] bg-[var(--surface-card)] py-14 sm:py-20 lg:py-28">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <ImageReveal className="relative pb-8 pr-6 sm:pb-10 sm:pr-14">
             <Photo
               src={siteImages.storyMain.src}
               alt={siteImages.storyMain.alt}
               label={siteImages.storyMain.label}
-              className="h-[380px] w-full rounded sm:h-[460px]"
+              className="aspect-[4/3] w-full rounded sm:aspect-auto sm:h-[440px] lg:h-[460px]"
             />
-            <div className="absolute bottom-0 right-0 w-44 overflow-hidden rounded border-4 border-[var(--surface-card)] shadow-2xl sm:w-56">
+            <div className="absolute bottom-0 right-0 w-28 overflow-hidden rounded border-4 border-[var(--surface-card)] shadow-2xl sm:w-52">
               <Photo
                 src={siteImages.storyAccent.src}
                 alt={siteImages.storyAccent.alt}
-                className="h-36 w-full sm:h-44"
+                className="aspect-square w-full sm:aspect-[4/3]"
               />
             </div>
           </ImageReveal>
@@ -126,7 +126,7 @@ export default function HomePage() {
               <span className="eyebrow-line" />
               02 / Our Philosophy
             </span>
-            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+            <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
               Hospitality is felt in the <em>warmth</em> behind every detail.
             </h2>
             <p className="mt-6 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -152,13 +152,13 @@ export default function HomePage() {
       </section>
 
       {/* Section D: Signature Catering Showcase */}
-      <section className="wrap py-20 lg:py-28">
-        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
+      <section className="wrap py-14 sm:py-20 lg:py-28">
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
           <span className="eyebrow">
             <span className="eyebrow-line" />
             03 / Signature Catering
           </span>
-          <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+          <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
             From heritage banana-leaf feasts to <em>contemporary buffets.</em>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -175,7 +175,7 @@ export default function HomePage() {
                   src={cuisine.image.src}
                   alt={cuisine.image.alt}
                   label={cuisine.image.label}
-                  className="h-56 w-full"
+                  className="aspect-[4/3] w-full sm:aspect-[16/10]"
                 />
                 <div className="flex flex-1 flex-col p-6">
                   <span className="text-[10px] font-semibold tracking-[0.18em] text-[var(--warm)] uppercase">
@@ -207,15 +207,15 @@ export default function HomePage() {
       </section>
 
       {/* Section E: Filterable Event Portfolio + Lightbox */}
-      <section className="border-y border-[var(--line)] bg-[var(--surface-deep)] py-20 lg:py-28">
+      <section className="border-y border-[var(--line)] bg-[var(--surface-deep)] py-14 sm:py-20 lg:py-28">
         <div className="wrap">
-          <Reveal className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 lg:flex-row lg:items-end">
             <div>
               <span className="eyebrow">
                 <span className="eyebrow-line" />
                 04 / Event Portfolio
               </span>
-              <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+              <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
                 Spaces, tables &amp; <em>celebrations.</em>
               </h2>
             </div>
@@ -231,14 +231,14 @@ export default function HomePage() {
       </section>
 
       {/* Section F: Why Choose Us */}
-      <section className="wrap py-20 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <section className="wrap py-14 sm:py-20 lg:py-28">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal>
             <span className="eyebrow">
               <span className="eyebrow-line" />
               05 / Why Choose Us
             </span>
-            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">
+            <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
               Dependable standards from <em>first tasting</em> to final farewell.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -273,15 +273,15 @@ export default function HomePage() {
       </section>
 
       {/* Section G: Testimonials (Clearly Labelled Placeholders) */}
-      <section className="border-y border-[var(--line)] bg-[var(--surface-card)] py-20 lg:py-24">
+      <section className="border-y border-[var(--line)] bg-[var(--surface-card)] py-14 sm:py-20 lg:py-24">
         <div className="wrap">
-          <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:mb-12 md:flex-row md:items-end">
             <div>
               <span className="eyebrow">
                 <span className="eyebrow-line" />
                 06 / Client Words
               </span>
-              <h2 className="mt-4 text-4xl sm:text-5xl">
+              <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl">
                 Trusted stories, <em>reserved for real voices.</em>
               </h2>
             </div>
@@ -315,22 +315,22 @@ export default function HomePage() {
       <InstagramShowcase />
 
       {/* Section H: Final Call to Action */}
-      <section className="border-t border-[var(--line)] bg-[var(--surface)] py-20 lg:py-28">
+      <section className="border-t border-[var(--line)] bg-[var(--surface)] py-14 sm:py-20 lg:py-28">
         <div className="wrap mx-auto max-w-3xl text-center">
           <Reveal>
             <span className="eyebrow">
               <span className="eyebrow-line" />
               Begin Planning
             </span>
-            <h2 className="mt-5 text-4xl leading-tight sm:text-6xl">
+            <h2 className="mt-5 text-3xl leading-tight sm:text-5xl lg:text-6xl">
               Let&apos;s Make Your Next Celebration <em>Extraordinary.</em>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[var(--ink-soft)]/85 sm:text-base">
               Share your event date, expected guest count, and culinary vision. We will craft a
               tailored proposal built around your celebration.
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/contact#enquiry-form" className="btn-primary">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Link href="/contact#enquiry-form" className="btn-primary w-full sm:w-auto">
                 Request Event Quotation <ArrowUpRight size={17} />
               </Link>
               {whatsappHref ? (
@@ -338,13 +338,13 @@ export default function HomePage() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary"
+                  className="btn-secondary w-full sm:w-auto"
                 >
                   <MessageCircle size={17} />
                   Chat on WhatsApp
                 </a>
               ) : (
-                <Link href="/contact" className="btn-secondary">
+                <Link href="/contact" className="btn-secondary w-full sm:w-auto">
                   <MessageCircle size={17} />
                   WhatsApp &amp; Contact Details
                 </Link>

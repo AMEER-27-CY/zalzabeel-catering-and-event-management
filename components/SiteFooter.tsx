@@ -10,7 +10,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--surface-deep)] text-[var(--ink)]">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.9fr_1.1fr]">
+      <div className="wrap grid gap-10 py-12 sm:gap-12 sm:py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.9fr_1.1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
             <BrandMark subtitle={siteConfig.tagline} />

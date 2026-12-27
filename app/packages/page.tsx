@@ -32,7 +32,7 @@ export default function PackagesPage() {
             src={siteImages.banners.packagesHero.src}
             alt={siteImages.banners.packagesHero.alt}
             label={siteImages.banners.packagesHero.label}
-            className="h-[280px] w-full sm:h-[380px]"
+            className="aspect-square w-full sm:aspect-auto sm:h-[380px]"
             priority
           />
           <div className="p-7 sm:p-10">

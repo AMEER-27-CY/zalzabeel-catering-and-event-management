@@ -95,9 +95,9 @@ export default function GalleryPortfolio({
                 src={item.image.src}
                 alt={item.image.alt}
                 label={item.image.label}
-                className="h-64 w-full sm:h-72"
+                className="aspect-[4/3] w-full"
               />
-              <span className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/60 text-white opacity-80 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                 <Expand size={15} />
               </span>
             </button>
@@ -141,7 +141,7 @@ export default function GalleryPortfolio({
                 <X size={18} />
               </button>
 
-              <div className="relative h-[52vh] min-h-[280px] w-full sm:h-[64vh]">
+              <div className="relative h-[45svh] min-h-[240px] w-full sm:h-[64vh] sm:min-h-[280px]">
                 <Photo
                   src={lightboxItem.image.src}
                   alt={lightboxItem.image.alt}
