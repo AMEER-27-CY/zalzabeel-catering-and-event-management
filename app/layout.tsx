@@ -1,12 +1,28 @@
 import type { Metadata } from 'next';
+import { DM_Sans, Playfair_Display } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
-import { MotionProvider } from '@/components/MotionPrimitives';
+import { MotionProvider, ScrollProgressRail } from '@/components/MotionPrimitives';
 import { siteConfig } from '@/lib/site-config';
 import './globals.css';
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -51,6 +67,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="midnight"
+      className={`${dmSans.variable} ${playfairDisplay.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -58,13 +75,20 @@ export default function RootLayout({
       </head>
       <body>
         <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only fixed left-4 top-4 z-[60] rounded bg-[var(--warm)] px-4 py-2 text-xs font-semibold text-[var(--on-warm)] focus:not-sr-only"
+          >
+            Skip to main content
+          </a>
+          <ScrollProgressRail />
           <div className="border-b border-[var(--line)] bg-[var(--surface-deep)] px-3 py-1.5 text-center text-[9px] tracking-[0.14em] text-[var(--ink-soft)]/80 uppercase sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.18em]">
             <span>{siteConfig.subTagline}</span>
             <span className="mx-2 text-[var(--warm)]">·</span>
             <span className="text-[var(--muted)]">{siteConfig.city}</span>
           </div>
           <SiteHeader />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <SiteFooter />
           <FloatingWhatsApp />
         </MotionProvider>

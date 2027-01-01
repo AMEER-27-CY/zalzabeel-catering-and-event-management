@@ -67,50 +67,64 @@ export default function GalleryPortfolio({
               type="button"
               onClick={() => setActiveCategory(category)}
               aria-pressed={isActive}
-              className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+              className={`relative rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                 isActive
-                  ? 'border-[var(--warm)] bg-[var(--warm)] text-[var(--on-warm)]'
+                  ? 'border-[var(--warm)] text-[var(--on-warm)]'
                   : 'border-[var(--line-strong)] bg-[var(--surface-card)] text-[var(--muted)] hover:border-[var(--warm)] hover:text-[var(--ink)]'
               }`}
             >
-              {category}
+              {isActive ? (
+                <motion.span
+                  layoutId="gallery-filter-pill"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 -z-0 rounded-full bg-[var(--warm)]"
+                />
+              ) : null}
+              <span className="relative z-10">{category}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredItems.map((item) => (
-          <article
-            key={item.id}
-            className="group overflow-hidden rounded border border-[var(--line)] bg-[var(--surface-card)] transition-colors hover:border-[var(--line-strong)]"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxItem(item)}
-              className="relative block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)]"
-              aria-label={`Open ${item.title} in lightbox`}
+      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {filteredItems.map((item) => (
+            <motion.article
+              layout
+              key={item.id}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
+              className="editorial-card group overflow-hidden rounded"
             >
-              <Photo
-                src={item.image.src}
-                alt={item.image.alt}
-                label={item.image.label}
-                className="aspect-[4/3] w-full"
-              />
-              <span className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/60 text-white opacity-80 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                <Expand size={15} />
-              </span>
-            </button>
-            <div className="p-5">
-              <span className="text-[10px] font-semibold tracking-[0.16em] text-[var(--warm)] uppercase">
-                {item.category}
-              </span>
-              <h3 className="mt-1.5 font-serif text-xl text-[var(--ink)]">{item.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{item.caption}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+              <button
+                type="button"
+                onClick={() => setLightboxItem(item)}
+                className="relative block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)]"
+                aria-label={`Open ${item.title} in lightbox`}
+              >
+                <Photo
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  label={item.image.label}
+                  className="aspect-[4/3] w-full"
+                />
+                <span className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/60 text-white opacity-80 backdrop-blur-sm transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100">
+                  <Expand size={15} />
+                </span>
+              </button>
+              <div className="p-5">
+                <span className="text-[10px] font-semibold tracking-[0.16em] text-[var(--warm)] uppercase">
+                  {item.category}
+                </span>
+                <h3 className="mt-1.5 font-serif text-xl text-[var(--ink)]">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{item.caption}</p>
+              </div>
+            </motion.article>
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
       <AnimatePresence>
         {lightboxItem ? (
@@ -118,17 +132,17 @@ export default function GalleryPortfolio({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title}
             onClick={() => setLightboxItem(null)}
           >
             <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              initial={{ scale: 0.96, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0, y: 8 }}
+              transition={{ duration: 0.24, ease: [0.19, 1, 0.22, 1] }}
               className="relative w-full max-w-4xl overflow-hidden rounded border border-[var(--line-strong)] bg-[var(--surface-deep)] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
@@ -136,7 +150,7 @@ export default function GalleryPortfolio({
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close lightbox"
-                className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-black/70 text-white hover:border-[var(--warm)] hover:text-[var(--warm)]"
+                className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-black/70 text-white backdrop-blur-sm transition-colors hover:border-[var(--warm)] hover:text-[var(--warm)]"
               >
                 <X size={18} />
               </button>
@@ -165,7 +179,7 @@ export default function GalleryPortfolio({
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous image"
-                    className="grid h-10 w-10 place-items-center rounded border border-[var(--line-strong)] text-[var(--ink)] hover:border-[var(--warm)] hover:text-[var(--warm)]"
+                    className="grid h-10 w-10 place-items-center rounded border border-[var(--line-strong)] text-[var(--ink)] transition-colors hover:border-[var(--warm)] hover:text-[var(--warm)]"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -173,7 +187,7 @@ export default function GalleryPortfolio({
                     type="button"
                     onClick={showNext}
                     aria-label="Next image"
-                    className="grid h-10 w-10 place-items-center rounded border border-[var(--line-strong)] text-[var(--ink)] hover:border-[var(--warm)] hover:text-[var(--warm)]"
+                    className="grid h-10 w-10 place-items-center rounded border border-[var(--line-strong)] text-[var(--ink)] transition-colors hover:border-[var(--warm)] hover:text-[var(--warm)]"
                   >
                     <ChevronRight size={18} />
                   </button>

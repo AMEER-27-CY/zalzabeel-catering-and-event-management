@@ -17,7 +17,7 @@ export default function SiteFooter() {
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[var(--muted)]">
             Thoughtfully crafted catering, regional culinary artistry, and calm event coordination
-            for weddings, corporate ZALZABEELs, and family celebrations.
+            for weddings, corporate events, and family celebrations.
           </p>
         </div>
 

@@ -255,8 +255,8 @@ export const testimonialPlaceholders = [
     slotLabel: 'Client Reviews 02',
     occasion: 'Engagement & Sangeet Evening',
     quote:
-      ' one of the best Event management and Catering service business in ramanathapuram who is serving all over tamilnadu and our best of luck for your successful journey',
-    attribution: 'Mr.Udagam digital· Ramanathapuram',
+      'One of the best Event management and Catering service business in ramanathapuram who is serving all over tamilnadu and our best of luck for your successful journey',
+    attribution: 'Mr. Udagam digital · Ramanathapuram',
   },
   {
     slotLabel: 'Client Reviews 03',
@@ -271,12 +271,12 @@ export const packageTiers: PackageTier[] = [
   {
     id: 'intimate-ZALZABEEL',
     badge: 'Package Direction 01',
-    title: 'Intimate ZALZABEEL & Home Celebration',
+    title: 'Intimate Gathering & Home Celebration',
     subtitle: 'Designed for housewarmings, anniversaries, engagements & family dinners',
     idealFor: 'Ideal for 25–80 guests at homes, terraces, or boutique halls',
     included: [
       'Choice of South Indian or blended signature menu',
-      'welcome beverages, 2–3 starters, curated mains & desserts',
+      'Welcome beverages, 2–3 starters, curated mains & desserts',
       'Clean chafing setup or traditional serving presentation',
       'Trained service staff and post-event dining clearance',
     ],

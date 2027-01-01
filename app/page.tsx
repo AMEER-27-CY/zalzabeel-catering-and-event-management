@@ -5,7 +5,7 @@ import HeroSection from '@/components/HeroSection';
 import Photo from '@/components/Photo';
 import GalleryPortfolio from '@/components/GalleryPortfolio';
 import InstagramShowcase from '@/components/InstagramShowcase';
-import { Reveal, ImageReveal } from '@/components/MotionPrimitives';
+import { Reveal, ImageReveal, ParallaxMedia } from '@/components/MotionPrimitives';
 import {
   servicesData,
   signatureCuisines,
@@ -60,7 +60,7 @@ export default function HomePage() {
         <div className="grid gap-6 sm:grid-cols-2">
           {servicesData.map((service, index) => (
             <Reveal key={service.id} delay={index * 0.05}>
-              <article className="group flex h-full flex-col overflow-hidden rounded border border-[var(--line)] bg-[var(--surface-card)] transition-colors hover:border-[var(--line-strong)]">
+              <article className="editorial-card group flex h-full flex-col overflow-hidden rounded">
                 <Link href={service.href} className="block">
                   <Photo
                     src={service.image.src}
@@ -106,13 +106,18 @@ export default function HomePage() {
       <section className="border-y border-[var(--line)] bg-[var(--surface-card)] py-14 sm:py-20 lg:py-28">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <ImageReveal className="relative pb-8 pr-6 sm:pb-10 sm:pr-14">
-            <Photo
-              src={siteImages.storyMain.src}
-              alt={siteImages.storyMain.alt}
-              label={siteImages.storyMain.label}
+            <ParallaxMedia
+              offset={28}
               className="aspect-[4/3] w-full rounded sm:aspect-auto sm:h-[440px] lg:h-[460px]"
-            />
-            <div className="absolute bottom-0 right-0 w-28 overflow-hidden rounded border-4 border-[var(--surface-card)] shadow-2xl sm:w-52">
+            >
+              <Photo
+                src={siteImages.storyMain.src}
+                alt={siteImages.storyMain.alt}
+                label={siteImages.storyMain.label}
+                className="h-full w-full"
+              />
+            </ParallaxMedia>
+            <div className="absolute bottom-0 right-0 z-10 w-28 overflow-hidden rounded border-4 border-[var(--surface-card)] shadow-2xl sm:w-52">
               <Photo
                 src={siteImages.storyAccent.src}
                 alt={siteImages.storyAccent.alt}
@@ -170,7 +175,7 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {signatureCuisines.map((cuisine, index) => (
             <Reveal key={cuisine.id} delay={index * 0.05}>
-              <article className="flex h-full flex-col overflow-hidden rounded border border-[var(--line)] bg-[var(--surface-card)]">
+              <article className="editorial-card flex h-full flex-col overflow-hidden rounded">
                 <Photo
                   src={cuisine.image.src}
                   alt={cuisine.image.alt}
@@ -272,7 +277,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section G: Testimonials (Clearly Labelled Placeholders) */}
+      {/* Section G: Client Words */}
       <section className="border-y border-[var(--line)] bg-[var(--surface-card)] py-14 sm:py-20 lg:py-24">
         <div className="wrap">
           <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:mb-12 md:flex-row md:items-end">
@@ -282,31 +287,30 @@ export default function HomePage() {
                 06 / Client Words
               </span>
               <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl">
-                Trusted stories, <em>reserved for real voices.</em>
+                Trusted words from <em>families &amp; hosts.</em>
               </h2>
             </div>
           </Reveal>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {testimonialPlaceholders.map((item) => (
-              <article
-                key={item.slotLabel}
-                className="flex flex-col justify-between rounded border border-dashed border-[var(--line-strong)] bg-[var(--page)] p-6"
-              >
-                <div>
-                  <span className="inline-block rounded bg-[var(--surface)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[var(--warm)] uppercase">
-                    {item.slotLabel}
-                  </span>
-                  <Quote size={20} className="mt-4 text-[var(--accent)]" aria-hidden="true" />
-                  <p className="mt-3 text-sm italic leading-relaxed text-[var(--ink-soft)]">
-                    “{item.quote}”
-                  </p>
-                </div>
-                <div className="mt-6 border-t border-[var(--line)] pt-4">
-                  <p className="text-xs font-semibold text-[var(--ink)]">{item.occasion}</p>
-                  <p className="mt-0.5 text-[11px] text-[var(--muted)]">{item.attribution}</p>
-                </div>
-              </article>
+            {testimonialPlaceholders.map((item, idx) => (
+              <Reveal key={item.slotLabel} delay={idx * 0.06}>
+                <article className="editorial-card flex h-full flex-col justify-between rounded bg-[var(--page)] p-7">
+                  <div>
+                    <span className="tabular-nums-label inline-block rounded bg-[var(--surface)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[var(--warm)] uppercase">
+                      {item.slotLabel}
+                    </span>
+                    <Quote size={20} className="mt-4 text-[var(--accent)]" aria-hidden="true" />
+                    <p className="mt-3 text-sm italic leading-relaxed text-[var(--ink-soft)]">
+                      “{item.quote}”
+                    </p>
+                  </div>
+                  <div className="mt-6 border-t border-[var(--line)] pt-4">
+                    <p className="text-xs font-semibold text-[var(--ink)]">{item.occasion}</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--muted)]">{item.attribution}</p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

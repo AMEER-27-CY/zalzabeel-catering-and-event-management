@@ -101,9 +101,9 @@ export default function AboutPage() {
             Crafted around real <em>relationships</em> &amp; regional taste.
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            Replace this narrative with your verified founding story: how your kitchen began, the
-            culinary heritage that inspires your South Indian and North Indian menus, and how your
-            event planning wing grew alongside client requests.
+            Rooted in Ramanathapuram, {siteConfig.businessName} brings together authentic regional
+            cooking and calm, coordinated event management under one roof—from traditional morning
+            tiffin and banana-leaf wedding feasts to richly styled evening receptions.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
             We intentionally avoid fabricated statistics or unverified awards. Instead, we invite
@@ -129,7 +129,7 @@ export default function AboutPage() {
               Core Values
             </span>
             <h2 className="mt-4 text-3xl sm:text-5xl">
-              Five commitments that guide every <em>ZALZABEEL.</em>
+              Five commitments that guide every <em>celebration.</em>
             </h2>
           </div>
 

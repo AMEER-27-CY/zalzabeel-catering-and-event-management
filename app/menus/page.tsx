@@ -70,7 +70,7 @@ export default function MenusPage() {
           <div className="mb-12 max-w-2xl">
             <span className="eyebrow">
               <span className="eyebrow-line" />
-              Six Menu Formats
+              Three Signature Formats
             </span>
             <h2 className="mt-4 text-3xl sm:text-5xl">
               From banana-leaf sadyas to <em>special occasion</em> boxes.
